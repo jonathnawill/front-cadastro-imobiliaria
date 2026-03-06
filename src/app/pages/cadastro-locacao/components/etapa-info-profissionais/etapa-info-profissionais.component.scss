@@ -1,0 +1,44 @@
+.etapa-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 0;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  &.two-cols > mat-form-field {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .flex-2 {
+    flex: 2;
+  }
+}
+
+.bloco-condicional {
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.bloco-titulo {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.full-width {
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .form-row.two-cols > mat-form-field {
+    min-width: 100%;
+  }
+}

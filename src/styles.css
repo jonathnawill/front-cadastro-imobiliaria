@@ -1,1 +1,71 @@
 /* You can add global styles to this file, and also import other style files */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+/* Paleta da imobiliária: botões e primary = #006400 */
+.mat-mdc-unelevated-button.mat-primary,
+.mat-mdc-raised-button.mat-primary,
+.mat-mdc-fab.mat-primary,
+.mat-mdc-mini-fab.mat-primary,
+.mat-mdc-flat-button.mat-primary {
+  --mdc-filled-button-container-color: #006400 !important;
+  --mdc-filled-button-label-text-color: #fff !important;
+}
+.mat-mdc-unelevated-button.mat-primary:hover,
+.mat-mdc-raised-button.mat-primary:hover {
+  --mdc-filled-button-container-color: #005200 !important;
+}
+.mat-progress-bar .mdc-linear-progress__bar-inner {
+  border-color: #006400 !important;
+}
+.mat-accent .mdc-linear-progress__bar-inner {
+  border-color: #006400 !important;
+}
+.mat-mdc-progress-bar .mdc-linear-progress__bar-inner {
+  border-color: #006400 !important;
+}
+.mat-primary .mat-mdc-progress-bar .mdc-linear-progress__bar-inner {
+  border-color: #006400 !important;
+}
+.mat-mdc-slider .mdc-slider__track--active_fill,
+.mat-mdc-slider .mdc-slider__thumb-knob {
+  background-color: #006400 !important;
+  border-color: #006400 !important;
+}
+.mat-step-header .mat-step-icon-selected,
+.mat-step-header .mat-step-icon-state-done {
+  background-color: #006400 !important;
+  color: #fff !important;
+}
+.mat-step-header .mat-step-icon-state-edit {
+  background-color: rgba(0, 100, 0, 0.2) !important;
+  color: #006400 !important;
+}
+
+/* Calendário e datepicker na cor da imobiliária (evita azul/indigo) */
+.mat-datepicker-content .mat-calendar-body-selected,
+.mat-datepicker-content .mat-calendar-body-today.mat-calendar-body-selected,
+.mat-mdc-datepicker-content .mat-calendar-body-selected,
+.mat-mdc-datepicker-content .mat-calendar-body-today.mat-calendar-body-selected {
+  background-color: #006400 !important;
+  color: #fff !important;
+}
+.mat-datepicker-content .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover .mat-calendar-body-cell-content,
+.mat-mdc-datepicker-content .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover .mat-calendar-body-cell-content {
+  background-color: rgba(0, 100, 0, 0.12) !important;
+}
+.mat-datepicker-toggle-active,
+.mat-mdc-datepicker-toggle-active {
+  color: #006400 !important;
+}
+.mat-datepicker-content,
+.mat-mdc-datepicker-content {
+  --mat-datepicker-calendar-date-selected-state-background-color: #006400;
+  --mat-datepicker-calendar-date-today-outline-color: #006400;
+  --mat-datepicker-calendar-date-selected-state-text-color: #fff;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}

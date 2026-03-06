@@ -1,0 +1,32 @@
+.etapa-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 0.5rem 0;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  .field-error {
+    font-size: 0.75rem;
+    color: #f44336;
+  }
+}
+
+.radio-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.75);
+}
+
+.radio-options {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.full-width {
+  width: 100%;
+}

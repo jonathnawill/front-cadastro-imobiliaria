@@ -1,0 +1,214 @@
+.page {
+  min-height: 100%;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+  background: linear-gradient(160deg, #f5f7fa 0%, #e4e8ec 100%);
+}
+
+.card-wrapper {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.card {
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 2rem 2rem 0.5rem;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.card-logo {
+  max-height: 56px;
+  width: auto;
+  object-fit: contain;
+}
+
+.card-header-text {
+  text-align: center;
+}
+
+.card-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #006400;
+  letter-spacing: -0.02em;
+}
+
+.card-subtitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.card-content {
+  padding: 0 2rem 2rem;
+}
+
+.progresso-wrapper {
+  margin-bottom: 1.75rem;
+  padding: 1rem 0;
+}
+
+.progresso-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.progresso-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.progresso-pct {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #006400;
+}
+
+.progresso-bar {
+  height: 10px;
+  border-radius: 5px;
+
+  ::ng-deep .mdc-linear-progress__bar-inner {
+    border-color: #006400 !important;
+  }
+}
+
+/* Stepper vertical: um passo abaixo do outro */
+::ng-deep .stepper {
+  &.mat-stepper-vertical {
+    display: block;
+  }
+
+  .mat-step-header {
+    padding: 0.75rem 0;
+    box-sizing: border-box;
+  }
+
+  .mat-step-label {
+    min-width: auto;
+  }
+
+  .step-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+
+    mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+      color: #006400;
+    }
+  }
+
+  .mat-vertical-content-container {
+    padding: 0 0 0 1rem;
+  }
+
+  .mat-vertical-stepper-content {
+    padding: 1rem 0 1.5rem;
+  }
+}
+
+.stepper-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+
+  button {
+    min-width: 100px;
+  }
+}
+
+.btn-enviar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-enviar-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Tela de sucesso */
+.sucesso-content {
+  text-align: center;
+  padding: 3.5rem 2.5rem !important;
+}
+
+.sucesso-icon-wrap {
+  margin-bottom: 1.25rem;
+}
+
+.sucesso-icon {
+  font-size: 88px;
+  width: 88px;
+  height: 88px;
+  color: #006400;
+}
+
+.sucesso-titulo {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #006400;
+}
+
+.sucesso-mensagem {
+  margin: 0 0 1.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.7);
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-sucesso {
+  padding: 0 2rem;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 1rem 0.75rem;
+  }
+
+  .card-header,
+  .card-content {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .card-title {
+    font-size: 1.375rem;
+  }
+
+  .stepper-actions {
+    flex-wrap: wrap;
+    justify-content: stretch;
+
+    button {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+}

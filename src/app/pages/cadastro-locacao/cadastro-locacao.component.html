@@ -1,0 +1,109 @@
+<div class="page">
+  <div class="card-wrapper">
+    <mat-card class="card">
+      @if (enviadoComSucesso()) {
+        <mat-card-content class="sucesso-content">
+          <div class="sucesso-icon-wrap">
+            <mat-icon class="sucesso-icon" color="primary">check_circle</mat-icon>
+          </div>
+          <h2 class="sucesso-titulo">Cadastro enviado com sucesso!</h2>
+          <p class="sucesso-mensagem">Seus dados e documentos foram recebidos. Nossa equipe entrará em contato em breve para dar continuidade à análise do seu cadastro.</p>
+          <button mat-flat-button color="primary" type="button" (click)="novoCadastro()" class="btn-sucesso">
+            Fazer novo cadastro
+          </button>
+        </mat-card-content>
+      } @else {
+        <mat-card-header class="card-header">
+          <img class="card-logo" src="https://storage.prdfotos.com.br/logos/1975/1cc4a3acfeaa2e4225d144dfe543de26.jpg" alt="Logo" />
+          <div class="card-header-text">
+            <h1 class="card-title">Ficha de cadastro para locação</h1>
+            <p class="card-subtitle">Preencha as etapas abaixo. Seus dados são utilizados apenas para análise de crédito e ficam protegidos.</p>
+          </div>
+        </mat-card-header>
+        <mat-card-content class="card-content">
+          <div class="progresso-wrapper">
+            <div class="progresso-header">
+              <span class="progresso-label">Etapa {{ selectedIndex() + 1 }} de {{ TOTAL_ETAPAS }}</span>
+              <span class="progresso-pct">{{ progresso() }}%</span>
+            </div>
+            <mat-progress-bar mode="determinate" [value]="progresso()" color="primary" class="progresso-bar"></mat-progress-bar>
+          </div>
+
+          <mat-stepper #stepper [linear]="false" orientation="vertical" (selectionChange)="onStepChange($event.selectedIndex)" class="stepper">
+            <mat-step>
+              <ng-template matStepLabel>
+                <span class="step-label"><mat-icon>person</mat-icon> Dados pessoais</span>
+              </ng-template>
+              <app-etapa-dados-pessoais [form]="formDadosPessoais" />
+              <div class="stepper-actions">
+                <button mat-flat-button color="primary" matStepperNext type="button">Próximo</button>
+              </div>
+            </mat-step>
+
+            <mat-step>
+              <ng-template matStepLabel>
+                <span class="step-label"><mat-icon>work</mat-icon> Informações profissionais</span>
+              </ng-template>
+              <app-etapa-info-profissionais [form]="formInfoProfissionais" />
+              <div class="stepper-actions">
+                <button mat-button matStepperPrevious type="button">Voltar</button>
+                <button mat-flat-button color="primary" matStepperNext type="button">Próximo</button>
+              </div>
+            </mat-step>
+
+            <mat-step>
+              <ng-template matStepLabel>
+                <span class="step-label"><mat-icon>home</mat-icon> Bens</span>
+              </ng-template>
+              <app-etapa-bens [form]="formBens" />
+              <div class="stepper-actions">
+                <button mat-button matStepperPrevious type="button">Voltar</button>
+                <button mat-flat-button color="primary" matStepperNext type="button">Próximo</button>
+              </div>
+            </mat-step>
+
+            <mat-step>
+              <ng-template matStepLabel>
+                <span class="step-label"><mat-icon>contacts</mat-icon> Referências</span>
+              </ng-template>
+              <app-etapa-referencias [form]="formReferencias" />
+              <div class="stepper-actions">
+                <button mat-button matStepperPrevious type="button">Voltar</button>
+                <button mat-flat-button color="primary" matStepperNext type="button">Próximo</button>
+              </div>
+            </mat-step>
+
+            <mat-step>
+              <ng-template matStepLabel>
+                <span class="step-label"><mat-icon>account_balance_wallet</mat-icon> Despesas</span>
+              </ng-template>
+              <app-etapa-despesas [form]="formDespesas" />
+              <div class="stepper-actions">
+                <button mat-button matStepperPrevious type="button">Voltar</button>
+                <button mat-flat-button color="primary" matStepperNext type="button">Próximo</button>
+              </div>
+            </mat-step>
+
+            <mat-step>
+              <ng-template matStepLabel>
+                <span class="step-label"><mat-icon>upload_file</mat-icon> Documentos</span>
+              </ng-template>
+              <app-etapa-documentos (arquivosAlterados)="onArquivosAlterados($event)" />
+              <div class="stepper-actions">
+                <button mat-button matStepperPrevious type="button">Voltar</button>
+                <button mat-flat-button color="primary" type="button" (click)="enviar()" [disabled]="enviando()" class="btn-enviar" [attr.aria-busy]="enviando()">
+                  @if (enviando()) {
+                    <mat-spinner diameter="20"></mat-spinner>
+                    <span>Enviando...</span>
+                  } @else {
+                    <span class="btn-enviar-content"><mat-icon>send</mat-icon> Enviar cadastro</span>
+                  }
+                </button>
+              </div>
+            </mat-step>
+          </mat-stepper>
+        </mat-card-content>
+      }
+    </mat-card>
+  </div>
+</div>

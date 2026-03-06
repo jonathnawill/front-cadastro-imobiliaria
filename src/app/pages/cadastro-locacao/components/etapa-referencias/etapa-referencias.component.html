@@ -1,0 +1,46 @@
+<form [formGroup]="form()" class="etapa-form">
+  <h3 class="etapa-section-title">Referência bancária</h3>
+  <div class="form-row two-cols">
+    <mat-form-field appearance="outline">
+      <mat-label>Banco</mat-label>
+      <input matInput formControlName="banco" placeholder="Nome do banco" />
+      @if (form().get('banco')?.invalid && (form().get('banco')?.dirty || form().get('banco')?.touched)) {
+        <mat-error>Banco é obrigatório</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Agência</mat-label>
+      <input matInput formControlName="agencia" placeholder="Número da agência" />
+      @if (form().get('agencia')?.invalid && (form().get('agencia')?.dirty || form().get('agencia')?.touched)) {
+        <mat-error>Agência é obrigatória</mat-error>
+      }
+    </mat-form-field>
+  </div>
+
+  <h3 class="etapa-section-title">Referências pessoais</h3>
+  <div class="form-row">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Referência pessoal 1</mat-label>
+      <input matInput formControlName="referenciaPessoal1" placeholder="Nome, parentesco" />
+      @if (form().get('referenciaPessoal1')?.invalid && (form().get('referenciaPessoal1')?.dirty || form().get('referenciaPessoal1')?.touched)) {
+        <mat-error>Referência pessoal 1 é obrigatória</mat-error>
+      }
+    </mat-form-field>
+  </div>
+  <div class="form-row">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Telefone da referência</mat-label>
+      <input matInput formControlName="telefoneReferencia" appTelefoneMask placeholder="(00) 00000-0000" />
+      <mat-hint>Celular ou fixo com DDD</mat-hint>
+      @if (form().get('telefoneReferencia')?.invalid && (form().get('telefoneReferencia')?.dirty || form().get('telefoneReferencia')?.touched)) {
+        <mat-error>Informe o telefone da referência</mat-error>
+      }
+    </mat-form-field>
+  </div>
+  <div class="form-row">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Referência pessoal 2 (opcional)</mat-label>
+      <input matInput formControlName="referenciaPessoal2" placeholder="Nome, parentesco, telefone" />
+    </mat-form-field>
+  </div>
+</form>

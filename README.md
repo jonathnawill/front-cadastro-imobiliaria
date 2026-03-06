@@ -1,59 +1,109 @@
-# CadastroImobiliaria
+# Cadastro para locação – Imobiliária
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.1.
+Sistema de formulário online para cadastro de locatários, substituindo o formulário em PDF.  
+Stack: **Angular 17+** (frontend) e **Java 17 / Spring Boot 3** (backend).
 
-## Development server
+---
 
-To start a local development server, run:
+## Estrutura do projeto
 
-```bash
-ng serve
+### Frontend (Angular)
+
+```
+src/app/
+├── app.config.ts          # Providers: Router, HttpClient, Animations
+├── app.routes.ts          # Rota principal: /cadastro-locacao
+├── app.ts / app.html      # Layout: header + router-outlet
+├── models/
+│   └── cadastro.model.ts  # Interfaces (DadosPessoais, Bens, Referências, etc.)
+├── services/
+│   └── cadastro-api.service.ts   # POST multipart para /api/cadastro/enviar
+└── pages/
+    └── cadastro-locacao/
+        ├── cadastro-locacao.component.*   # Página com Material Stepper
+        └── components/
+            ├── etapa-dados-pessoais/       # Etapa 1
+            ├── etapa-info-profissionais/   # Etapa 2
+            ├── etapa-bens/                 # Etapa 3
+            ├── etapa-referencias/          # Etapa 4
+            ├── etapa-despesas/              # Etapa 5
+            └── etapa-documentos/            # Etapa 6 (upload de arquivos)
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Stepper linear**: só avança se o formulário da etapa estiver válido.
+- **Reactive Forms**: um `FormGroup` por etapa; validação (required, email, CPF, telefone).
+- **Envio**: ao final, monta um único objeto `CadastroCompleto` + arquivos e chama `CadastroApiService.enviarCadastro()`.
 
-## Code scaffolding
+### Backend (Spring Boot) – no workspace Back
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+O backend fica no projeto **Back/cadastro-imobiliaria** (workspace), package `com.ths.cadastro_imobiliaria`:
 
-```bash
-ng generate component component-name
+```
+Back/cadastro-imobiliaria/
+├── pom.xml
+└── src/main/java/com/ths/cadastro_imobiliaria/
+    ├── CadastroImobiliariaApplication.java
+    ├── controller/
+    │   └── CadastroController.java    # POST /api/cadastro/enviar (multipart)
+    ├── service/
+    │   └── CadastroService.java       # Envio por e-mail + preparado para PDF
+    ├── dto/
+    │   ├── CadastroRequestDto.java    # Dados do formulário (com validação)
+    │   └── RespostaEnvioDto.java      # { sucesso, mensagem }
+    └── config/
+        └── GlobalExceptionHandler.java  # Respostas padronizadas para erros de validação
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- **Controller**: recebe `dados` (JSON) e arquivos (documentoIdentidade, cpf, comprovanteRenda, comprovanteResidencia).
+- **Service**: monta o corpo do e-mail em HTML, anexa os arquivos e envia para o endereço configurado. Estrutura pensada para futura geração de PDF.
+
+---
+
+## Como rodar
+
+### 1. Backend (projeto Back/cadastro-imobiliaria no workspace)
 
 ```bash
-ng generate --help
+cd Back/cadastro-imobiliaria
+./mvnw spring-boot:run
 ```
 
-## Building
+(No Windows: `mvnw.cmd spring-boot:run`.)
 
-To build the project run:
+A API sobe em **http://localhost:8080**.
+
+**E-mail:** configure em `application.properties` (ou variáveis de ambiente):
+
+- `spring.mail.username` / `spring.mail.password` – SMTP (ex.: Gmail).
+- `app.email.destino` – e-mail da imobiliária que receberá os cadastros.
+
+Se `app.email.destino` estiver vazio, o cadastro é aceito mas o e-mail não é enviado (mensagem de sucesso ainda é retornada).
+
+### 2. Frontend
 
 ```bash
-ng build
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Acesse **http://localhost:4200**. O proxy (`proxy.conf.json`) redireciona `/api` para `http://localhost:8080`, então o formulário consegue chamar o backend.
 
-## Running unit tests
+### 3. Produção
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- **Frontend**: `npm run build` → saída em `dist/`. Servir com qualquer servidor estático (Nginx, etc.).
+- **Backend**: `./mvnw -DskipTests package` e rodar o JAR gerado em `target/`. Ajuste CORS ou use o mesmo domínio com reverse proxy (ex.: Nginx) para `/api`.
 
-```bash
-ng test
-```
+---
 
-## Running end-to-end tests
+## Resumo das funcionalidades
 
-For end-to-end (e2e) testing, run:
+| Etapa | Conteúdo |
+|-------|----------|
+| 1 | Nome, data nasc., CPF, RG, estado civil, nacionalidade, e-mail, telefone |
+| 2 | Empresa, cargo, tempo de serviço, renda mensal, endereço do trabalho |
+| 3 | Imóveis, veículos, outros bens (texto livre) |
+| 4 | Referência bancária, referências pessoais |
+| 5 | Aluguel atual, financiamentos, outras despesas (valores) |
+| 6 | Upload: documento de identidade, CPF, comprovante de renda, comprovante de residência |
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Validações no frontend (Reactive Forms) e no backend (Spring Validation). Envio por e-mail com anexos; estrutura pronta para evolução com geração de PDF.

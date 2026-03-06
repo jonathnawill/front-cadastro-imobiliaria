@@ -1,0 +1,17 @@
+<form [formGroup]="form()" class="etapa-form">
+  <div class="form-row">
+    <mat-form-field appearance="outline">
+      <mat-label>Aluguel atual</mat-label>
+      <input matInput formControlName="aluguelAtual" appMoedaMask placeholder="R$ 0,00" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Financiamentos</mat-label>
+      <input matInput formControlName="financiamentos" appMoedaMask placeholder="R$ 0,00" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Outras despesas mensais</mat-label>
+      <input matInput formControlName="outrasDespesas" appMoedaMask placeholder="R$ 0,00" />
+    </mat-form-field>
+  </div>
+  <p class="hint">Informe zero para os itens que não se aplicam.</p>
+</form>

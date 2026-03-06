@@ -1,0 +1,111 @@
+<div class="etapa-form">
+  <p class="instrucao">Envie os documentos solicitados em PDF ou imagem (até 10 MB cada). Com isso finalizamos a análise do seu cadastro.</p>
+
+  <div class="upload-group">
+    <div class="upload-field full-width">
+      <span class="upload-label">Documento de identidade (RG)</span>
+      <div class="file-row">
+        <span class="file-name">{{ getNomeArquivo('documentoIdentidade') }}</span>
+        <button mat-stroked-button type="button" (click)="fileIdDoc.click()">
+          <mat-icon>upload_file</mat-icon>
+          Selecionar
+        </button>
+        <input #fileIdDoc type="file" accept=".pdf,image/*" hidden (change)="onFile($event, 'documentoIdentidade')" />
+      </div>
+    </div>
+    @if (previewDocId(); as preview) {
+      <div class="preview-box">
+        @if (preview.isImage && preview.url) {
+          <img [src]="preview.url" alt="Preview" class="preview-img" />
+        } @else {
+          <mat-icon class="preview-pdf-icon">picture_as_pdf</mat-icon>
+          <span class="preview-info">{{ preview.name }} · {{ preview.size }}</span>
+        }
+        <button mat-icon-button type="button" (click)="remover('documentoIdentidade')" title="Remover">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+    }
+  </div>
+
+  <div class="upload-group">
+    <div class="upload-field full-width">
+      <span class="upload-label">CPF</span>
+      <div class="file-row">
+        <span class="file-name">{{ getNomeArquivo('cpf') }}</span>
+        <button mat-stroked-button type="button" (click)="fileCpf.click()">
+          <mat-icon>upload_file</mat-icon>
+          Selecionar
+        </button>
+        <input #fileCpf type="file" accept=".pdf,image/*" hidden (change)="onFile($event, 'cpf')" />
+      </div>
+    </div>
+    @if (previewCpf(); as preview) {
+      <div class="preview-box">
+        @if (preview.isImage && preview.url) {
+          <img [src]="preview.url" alt="Preview" class="preview-img" />
+        } @else {
+          <mat-icon class="preview-pdf-icon">picture_as_pdf</mat-icon>
+          <span class="preview-info">{{ preview.name }} · {{ preview.size }}</span>
+        }
+        <button mat-icon-button type="button" (click)="remover('cpf')" title="Remover">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+    }
+  </div>
+
+  <div class="upload-group">
+    <div class="upload-field full-width">
+      <span class="upload-label">Comprovante de renda</span>
+      <div class="file-row">
+        <span class="file-name">{{ getNomeArquivo('comprovanteRenda') }}</span>
+        <button mat-stroked-button type="button" (click)="fileRenda.click()">
+          <mat-icon>upload_file</mat-icon>
+          Selecionar
+        </button>
+        <input #fileRenda type="file" accept=".pdf,image/*" hidden (change)="onFile($event, 'comprovanteRenda')" />
+      </div>
+    </div>
+    @if (previewRenda(); as preview) {
+      <div class="preview-box">
+        @if (preview.isImage && preview.url) {
+          <img [src]="preview.url" alt="Preview" class="preview-img" />
+        } @else {
+          <mat-icon class="preview-pdf-icon">picture_as_pdf</mat-icon>
+          <span class="preview-info">{{ preview.name }} · {{ preview.size }}</span>
+        }
+        <button mat-icon-button type="button" (click)="remover('comprovanteRenda')" title="Remover">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+    }
+  </div>
+
+  <div class="upload-group">
+    <div class="upload-field full-width">
+      <span class="upload-label">Comprovante de residência</span>
+      <div class="file-row">
+        <span class="file-name">{{ getNomeArquivo('comprovanteResidencia') }}</span>
+        <button mat-stroked-button type="button" (click)="fileResidencia.click()">
+          <mat-icon>upload_file</mat-icon>
+          Selecionar
+        </button>
+        <input #fileResidencia type="file" accept=".pdf,image/*" hidden (change)="onFile($event, 'comprovanteResidencia')" />
+      </div>
+    </div>
+    @if (previewResidencia(); as preview) {
+      <div class="preview-box">
+        @if (preview.isImage && preview.url) {
+          <img [src]="preview.url" alt="Preview" class="preview-img" />
+        } @else {
+          <mat-icon class="preview-pdf-icon">picture_as_pdf</mat-icon>
+          <span class="preview-info">{{ preview.name }} · {{ preview.size }}</span>
+        }
+        <button mat-icon-button type="button" (click)="remover('comprovanteResidencia')" title="Remover">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+    }
+  </div>
+</div>

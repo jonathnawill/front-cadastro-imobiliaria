@@ -1,0 +1,17 @@
+.app-header {
+  padding: 1rem 1.5rem;
+  background: #006400;
+  color: white;
+  margin: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.app-main {
+  min-height: calc(100vh - 56px);
+}

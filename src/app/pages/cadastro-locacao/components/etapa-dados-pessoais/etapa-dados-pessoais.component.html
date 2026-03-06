@@ -1,0 +1,115 @@
+<form [formGroup]="form()" class="etapa-form">
+  <h3 class="etapa-section-title">Seus dados</h3>
+  <div class="form-row">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nome completo</mat-label>
+      <input matInput formControlName="nome" placeholder="Como consta no documento" />
+      @if (form().get('nome')?.invalid && (form().get('nome')?.dirty || form().get('nome')?.touched)) {
+        <mat-error>Nome é obrigatório</mat-error>
+      }
+    </mat-form-field>
+  </div>
+  <div class="form-row two-cols">
+    <mat-form-field appearance="outline">
+      <mat-label>Data de nascimento</mat-label>
+      <input matInput formControlName="dataNascimento" appDataMask [matDatepicker]="picker" placeholder="dd/mm/aaaa" />
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker yPosition="below"></mat-datepicker>
+      @if (form().get('dataNascimento')?.invalid && (form().get('dataNascimento')?.dirty || form().get('dataNascimento')?.touched)) {
+        <mat-error>Data de nascimento é obrigatória</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>CPF</mat-label>
+      <input matInput formControlName="cpf" appCpfMask placeholder="000.000.000-00" maxlength="14" />
+      <mat-hint>Apenas números</mat-hint>
+      @if (form().get('cpf')?.invalid && (form().get('cpf')?.dirty || form().get('cpf')?.touched)) {
+        <mat-error>CPF inválido. Digite os 11 dígitos.</mat-error>
+      }
+    </mat-form-field>
+  </div>
+  <div class="form-row two-cols">
+    <mat-form-field appearance="outline">
+      <mat-label>RG</mat-label>
+      <input matInput formControlName="rg" placeholder="RG" />
+      @if (form().get('rg')?.invalid && (form().get('rg')?.dirty || form().get('rg')?.touched)) {
+        <mat-error>RG é obrigatório</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Estado civil</mat-label>
+      <mat-select formControlName="estadoCivil" placeholder="Selecione">
+        <mat-option value="Solteiro(a)">Solteiro(a)</mat-option>
+        <mat-option value="Casado(a)">Casado(a)</mat-option>
+        <mat-option value="Divorciado(a)">Divorciado(a)</mat-option>
+        <mat-option value="Viúvo(a)">Viúvo(a)</mat-option>
+        <mat-option value="União estável">União estável</mat-option>
+      </mat-select>
+      @if (form().get('estadoCivil')?.invalid && (form().get('estadoCivil')?.dirty || form().get('estadoCivil')?.touched)) {
+        <mat-error>Estado civil é obrigatório</mat-error>
+      }
+    </mat-form-field>
+  </div>
+  <div class="form-row two-cols">
+    <mat-form-field appearance="outline">
+      <mat-label>Nacionalidade</mat-label>
+      <input matInput formControlName="nacionalidade" placeholder="Ex: Brasileira" />
+      @if (form().get('nacionalidade')?.invalid && (form().get('nacionalidade')?.dirty || form().get('nacionalidade')?.touched)) {
+        <mat-error>Nacionalidade é obrigatória</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Telefone</mat-label>
+      <input matInput formControlName="telefone" appTelefoneMask placeholder="(00) 00000-0000" />
+      <mat-hint>Celular ou fixo com DDD</mat-hint>
+      @if (form().get('telefone')?.invalid && (form().get('telefone')?.dirty || form().get('telefone')?.touched)) {
+        <mat-error>Informe 10 ou 11 dígitos com DDD</mat-error>
+      }
+    </mat-form-field>
+  </div>
+  <div class="form-row">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>E-mail</mat-label>
+      <input matInput formControlName="email" type="email" placeholder="seu@email.com" />
+      <mat-hint>Usaremos para contato sobre o cadastro</mat-hint>
+      @if (form().get('email')?.invalid && (form().get('email')?.dirty || form().get('email')?.touched)) {
+        <mat-error>Informe um e-mail válido</mat-error>
+      }
+    </mat-form-field>
+  </div>
+
+  @if (mostrarConjuge()) {
+    <div class="conjuge-block">
+      <h3 class="etapa-section-title">Dados do cônjuge</h3>
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nome do cônjuge</mat-label>
+          <input matInput formControlName="nomeConjuge" placeholder="Nome completo" />
+        </mat-form-field>
+      </div>
+      <div class="form-row two-cols">
+        <mat-form-field appearance="outline">
+          <mat-label>CPF do cônjuge</mat-label>
+          <input matInput formControlName="cpfConjuge" appCpfMask placeholder="000.000.000-00" maxlength="14" />
+          @if (form().get('cpfConjuge')?.invalid && (form().get('cpfConjuge')?.dirty || form().get('cpfConjuge')?.touched)) {
+            <mat-error>CPF inválido</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>RG do cônjuge</mat-label>
+          <input matInput formControlName="rgConjuge" placeholder="RG" />
+        </mat-form-field>
+      </div>
+      <div class="form-row two-cols">
+        <mat-form-field appearance="outline">
+          <mat-label>Profissão do cônjuge</mat-label>
+          <input matInput formControlName="profissaoConjuge" placeholder="Profissão" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Renda do cônjuge</mat-label>
+          <input matInput formControlName="rendaConjuge" appMoedaMask placeholder="R$ 0,00" />
+        </mat-form-field>
+      </div>
+    </div>
+  }
+</form>

@@ -1,0 +1,140 @@
+<form [formGroup]="form()" class="etapa-form">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Tipo de atividade</mat-label>
+    <mat-select formControlName="tipoAtividade" placeholder="Selecione">
+      <mat-option value="CLT">Empregado CLT</mat-option>
+      <mat-option value="CLT_E_EMPRESARIO">CLT e Empresário (CLT + PJ)</mat-option>
+      <mat-option value="AUTONOMO">Autônomo</mat-option>
+      <mat-option value="ATIVIDADE_LIBERAL">Atividade Liberal</mat-option>
+      <mat-option value="EMPRESARIO">Empresário</mat-option>
+      <mat-option value="APOSENTADO">Aposentado</mat-option>
+    </mat-select>
+    @if (form().get('tipoAtividade')?.invalid && (form().get('tipoAtividade')?.dirty || form().get('tipoAtividade')?.touched)) {
+      <mat-error>Selecione o tipo de atividade</mat-error>
+    }
+  </mat-form-field>
+
+  @if (isCltOuCltPj()) {
+    <div class="bloco-condicional">
+      @if (tipoAtividade() === 'CLT_E_EMPRESARIO') {
+        <h4 class="bloco-titulo">Dados do emprego CLT</h4>
+      }
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Empresa</mat-label>
+          <input matInput formControlName="empresa" placeholder="Nome da empresa" />
+          @if (form().get('empresa')?.invalid && (form().get('empresa')?.dirty || form().get('empresa')?.touched)) {
+            <mat-error>Empresa é obrigatória</mat-error>
+          }
+        </mat-form-field>
+      </div>
+      <div class="form-row two-cols">
+        <mat-form-field appearance="outline">
+          <mat-label>Cargo</mat-label>
+          <input matInput formControlName="cargo" placeholder="Cargo" />
+          @if (form().get('cargo')?.invalid && (form().get('cargo')?.dirty || form().get('cargo')?.touched)) {
+            <mat-error>Cargo é obrigatório</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Tempo de serviço</mat-label>
+          <input matInput formControlName="tempoServico" placeholder="Ex: 2 anos" />
+          @if (form().get('tempoServico')?.invalid && (form().get('tempoServico')?.dirty || form().get('tempoServico')?.touched)) {
+            <mat-error>Tempo de serviço é obrigatório</mat-error>
+          }
+        </mat-form-field>
+      </div>
+      <div class="form-row two-cols">
+        <mat-form-field appearance="outline">
+          <mat-label>Renda mensal</mat-label>
+          <input matInput formControlName="rendaMensal" appMoedaMask placeholder="R$ 0,00" />
+          @if (form().get('rendaMensal')?.invalid && (form().get('rendaMensal')?.dirty || form().get('rendaMensal')?.touched)) {
+            <mat-error>Renda mensal é obrigatória</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="flex-2">
+          <mat-label>Endereço do trabalho</mat-label>
+          <input matInput formControlName="enderecoTrabalho" placeholder="Rua, número, bairro, cidade" />
+          @if (form().get('enderecoTrabalho')?.invalid && (form().get('enderecoTrabalho')?.dirty || form().get('enderecoTrabalho')?.touched)) {
+            <mat-error>Endereço do trabalho é obrigatório</mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </div>
+  }
+
+  @if (isAutonomoOuLiberal()) {
+    <div class="bloco-condicional">
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Profissão</mat-label>
+          <input matInput formControlName="profissao" placeholder="Sua profissão" />
+          @if (form().get('profissao')?.invalid && (form().get('profissao')?.dirty || form().get('profissao')?.touched)) {
+            <mat-error>Profissão é obrigatória</mat-error>
+          }
+        </mat-form-field>
+      </div>
+      <div class="form-row two-cols">
+        <mat-form-field appearance="outline">
+          <mat-label>Tempo de atividade</mat-label>
+          <input matInput formControlName="tempoAtividade" placeholder="Ex: 3 anos" />
+          @if (form().get('tempoAtividade')?.invalid && (form().get('tempoAtividade')?.dirty || form().get('tempoAtividade')?.touched)) {
+            <mat-error>Tempo de atividade é obrigatório</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Renda média mensal</mat-label>
+          <input matInput formControlName="rendaMediaMensal" appMoedaMask placeholder="R$ 0,00" />
+          @if (form().get('rendaMediaMensal')?.invalid && (form().get('rendaMediaMensal')?.dirty || form().get('rendaMediaMensal')?.touched)) {
+            <mat-error>Renda média mensal é obrigatória</mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </div>
+  }
+
+  @if (isEmpresarioOuCltPj()) {
+    <div class="bloco-condicional">
+      @if (tipoAtividade() === 'CLT_E_EMPRESARIO') {
+        <h4 class="bloco-titulo">Dados do CNPJ / atividade como PJ</h4>
+      }
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nome da empresa</mat-label>
+          <input matInput formControlName="nomeEmpresa" placeholder="Razão social ou nome fantasia" />
+          @if (form().get('nomeEmpresa')?.invalid && (form().get('nomeEmpresa')?.dirty || form().get('nomeEmpresa')?.touched)) {
+            <mat-error>Nome da empresa é obrigatório</mat-error>
+          }
+        </mat-form-field>
+      </div>
+      <div class="form-row two-cols">
+        <mat-form-field appearance="outline">
+          <mat-label>CNPJ</mat-label>
+          <input matInput formControlName="cnpj" appCnpjMask placeholder="00.000.000/0000-00" maxlength="18" />
+          @if (form().get('cnpj')?.invalid && (form().get('cnpj')?.dirty || form().get('cnpj')?.touched)) {
+            <mat-error>CNPJ inválido</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Pró-labore mensal</mat-label>
+          <input matInput formControlName="proLaboreMensal" appMoedaMask placeholder="R$ 0,00" />
+          @if (form().get('proLaboreMensal')?.invalid && (form().get('proLaboreMensal')?.dirty || form().get('proLaboreMensal')?.touched)) {
+            <mat-error>Pró-labore é obrigatório</mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </div>
+  }
+
+  @if (isAposentado()) {
+    <div class="bloco-condicional">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Renda da aposentadoria</mat-label>
+        <input matInput formControlName="rendaAposentadoria" appMoedaMask placeholder="R$ 0,00" />
+        @if (form().get('rendaAposentadoria')?.invalid && (form().get('rendaAposentadoria')?.dirty || form().get('rendaAposentadoria')?.touched)) {
+          <mat-error>Renda da aposentadoria é obrigatória</mat-error>
+        }
+      </mat-form-field>
+    </div>
+  }
+</form>
